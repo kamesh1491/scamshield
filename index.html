@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ScamShield AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🛡️ ScamShield AI</h1>
+        <p>Detect scam messages using intelligent pattern analysis</p>
+    </div>
+
+    <form method="POST" class="card">
+        <textarea name="message" placeholder="Paste SMS, email, or WhatsApp message here..."></textarea>
+        <button type="submit">Analyze Message</button>
+    </form>
+
+    {% if result %}
+    <div class="result-card {{ level }}">
+
+        <h2>{{ result }}</h2>
+
+        {% if words %}
+        <p><b>Detected Risk Words:</b></p>
+        <div class="tags">
+            {% for w in words %}
+                <span>{{ w }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
